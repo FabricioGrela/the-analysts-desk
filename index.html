@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Analyst's Desk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="outer">
+  <div class="window">
+
+    <!-- Titlebar -->
+    <div class="titlebar">
+      <div class="titlebar-dots">
+        <div class="dot dot-red"></div>
+        <div class="dot dot-yellow"></div>
+        <div class="dot dot-green"></div>
+      </div>
+      <span class="titlebar-label" id="titlebar-label">analyst_desk.exe — workspace</span>
+    </div>
+    <div class="activity-strip"></div>
+
+    <!-- ══ SCREEN 1: INTRO ══════════════════════════════════════ -->
+    <div class="content" id="screen-intro">
+      <div class="game-title">The <span>Analyst's</span> Desk</div>
+      <div class="game-subtitle">// sistema de simulación · v1.0.0</div>
+      <div class="divider"></div>
+      <div class="description">
+        <div class="desc-line"><span class="line-num">1</span><p><em>Simulador de decisiones en análisis de sistemas.</em></p></div>
+        <div class="desc-line"><span class="line-num">2</span><p>Sos un <strong>analista funcional</strong> en una consultora de software.</p></div>
+        <div class="desc-line"><span class="line-num">3</span><p>Tu tarea es analizar distintos <strong>clientes</strong> que llegan con problemas en sus organizaciones.</p></div>
+        <div class="desc-line"><span class="line-num">4</span><p>En cada caso, deberás identificar en qué <strong>etapa del proceso</strong> se encuentran y qué <strong>ciclo de vida</strong> es el más adecuado para resolverlo.</p></div>
+        <div class="desc-line"><span class="line-num">5</span><p>Tus decisiones impactan directamente en el <strong>éxito del proyecto</strong>.</p></div>
+      </div>
+      <div>
+        <button class="btn btn-primary" id="btn-continue">
+          Continuar <span class="btn-arrow">→</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ══ SCREEN 2: CHARACTER SELECT ══════════════════════════ -->
+    <div class="content" id="screen-select">
+      <div class="screen-label">// paso 01 — selección</div>
+      <div class="screen-heading">Elegí tu <span>analista</span></div>
+      <div class="cards-grid">
+        <div class="character-card" id="card-juan" onclick="selectCharacter('juan')">
+          <span class="selected-badge">ACTIVO</span>
+          <img src="assets/images/juan.png" alt="Juan" class="char-avatar" draggable="false"/>
+          <span class="char-name">Juan</span>
+          <span class="char-role">Analista Trainee</span>
+        </div>
+        <div class="character-card" id="card-florencia" onclick="selectCharacter('florencia')">
+          <span class="selected-badge">ACTIVO</span>
+          <img src="assets/images/florencia.png" alt="Florencia" class="char-avatar" draggable="false"/>
+          <span class="char-name">Florencia</span>
+          <span class="char-role">Analista Sr.</span>
+        </div>
+      </div>
+      <div class="action-row">
+        <span class="hint-text" id="hint-text">// seleccioná un analista para continuar</span>
+        <button class="btn btn-disabled" id="btn-start" disabled onclick="startGame()">
+          Iniciar Análisis <span class="btn-arrow">▶</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ══ SCREEN 3: LEVEL (dinámico) ════════════════════════════ -->
+    <div class="content" id="screen-level" style="display:none;">
+
+      <!-- Progress bar -->
+      <div class="progress-label">
+        <span id="progress-text">// pregunta 1 de 2</span>
+        <span id="score-text">Puntaje: 0</span>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progress-fill" style="width:0%"></div>
+      </div>
+
+      <!-- Client card — se llena desde JS -->
+      <div class="client-card">
+        <img id="client-image" src="" alt="" class="client-avatar" draggable="false"/>
+        <div class="client-info">
+          <span class="client-tag" id="client-tag"></span>
+          <div class="client-name" id="client-name"></div>
+          <div class="client-role" id="client-role"></div>
+          <div class="client-speech" id="client-speech"></div>
+        </div>
+      </div>
+
+      <!-- Preguntas — se generan desde JS -->
+      <div id="question-container"></div>
+
+    </div><!-- /#screen-level -->
+
+    <!-- ══ SCREEN 4: RESULTS ═════════════════════════════════════ -->
+    <div class="content" id="screen-complete" style="display:none;">
+      <div class="complete-icon" id="complete-icon">🎯</div>
+      <div class="complete-title">Análisis <span>Completado</span></div>
+      <div class="complete-sub" id="complete-sub">// casos cerrados</div>
+      <div class="score-summary">
+        <div class="score-stat">
+          <span class="score-stat-value" id="final-score">0</span>
+          <span class="score-stat-label">Puntaje</span>
+        </div>
+        <div class="score-stat">
+          <span class="score-stat-value" id="final-correct">0/0</span>
+          <span class="score-stat-label">Correctas</span>
+        </div>
+        <div class="score-stat">
+          <span class="score-stat-value" id="final-rating">—</span>
+          <span class="score-stat-label">Rating</span>
+        </div>
+      </div>
+      <div class="complete-actions">
+        <button class="btn btn-primary" onclick="restartGame()">
+          Reintentar <span class="btn-arrow">↺</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
